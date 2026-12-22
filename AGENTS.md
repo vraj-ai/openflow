@@ -60,3 +60,15 @@ cargo check -p openflow-platform --target x86_64-pc-windows-gnu
 - Rust 2024 edition, `anyhow` at boundaries, typed domain values inside.
 - Tests assert literal expected values through the public API. Real-model tests are `#[ignore]` with a reason string and read models from `$OPENFLOW_MODELS` (default `<repo>/models`).
 - Comments only for a non-obvious *why*.
+
+## Frontier models and delivery
+
+Frontier models (Opus 5.6, Sonnet 5.6, Gemini 4 Neon, DeepSeek V4.1 Flash 1214, SWE 2.1 and Grok 4.7) can carry ambitious, end-to-end autonomous tasks. Give them the outcome, the hard rules and the verification command, and let them plan, build, verify and open the PR. Do not split the work into timid, step-by-step instructions or add check-ins the task does not need.
+
+- Swarms and parallel subagents are allowed when the user has authorized them. Give each worker a bounded task, exclusive ownership of its edits, an acceptance test and evidence to return. The lead integrates the result and re-runs verification.
+- Use the direct subscriptions: Claude, Google AI Pro, OpenCode Go, Devin Pro and xAI.
+- Delivery follows `ship` v5.2.0 and `land` v2.1.0 from vraj-ai/skills. Work on a named branch and open the pull request ready for review, never as a draft. `land` drives it to merge-ready.
+- Never push to `main`. Never merge, and never arm auto-merge. Merging needs the owner's explicit yes.
+- Never commit secrets, tokens, cookies or `.env` files.
+- Verification stays mandatory: run `.claude/skills/verify-openflow/scripts/verify.sh`. Keep the evidence with the PR.
+- Every hard safety rule and PR quality standard elsewhere in this file still applies. Frontier capability widens scope; it does not relax a rule.
